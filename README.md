@@ -1,1 +1,69 @@
-# grupparbeteMongoDb
+# Group database project (Spring Data MongoDB)
+
+## Application
+A Java application built with Spring Boot 4 and Spring Data MongoDB. 
+Each group member owns one collection, with its own document class, 
+repository, and repository tests. All members share the same application
+code.
+
+## Shared decisions
+- Java version: 25
+- Spring Boot version: 4.2.0
+- Ordinary database name: `lab3_group_db`
+- Test database name: `lab3_group_test`
+
+Every student uses these exact names. Cluster addresses and login credentials are individual.
+
+## Collections
+
+### Part 1
+- Student name: Yaping Li
+- Collection name: `recipe_data`
+- Java class name: `Recipe`
+- Fields and types:
+    - `title`: String (required)
+    - `minutes`: Integer
+    - `servings`: Integer
+- Required field: `title`
+- Validation rule (JSON):
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["title"],
+    "properties": {
+      "title": { "bsonType": "string" },
+      "minutes": { "bsonType": "int" },
+      "servings": { "bsonType": "int" }
+    }
+  }
+}
+```
+
+### Part 2
+- Student name: 
+- Collection name: 
+- Java class name: 
+- Fields and types:
+  - : 
+  - : 
+  - : 
+- Required field: 
+- Validation rule (JSON):
+
+### Part 3
+- Student name:
+- Collection name:
+- Java class name:
+- Fields and types:
+  - :
+  - :
+  - :
+- Required field:
+- Validation rule (JSON):
+
+## Database setup
+Every student creates all three collections in both `lab3_group_db` 
+and `lab3_group_test`, with the same validation rule in each. 
+Validation Action: Error. Validation Level: Strict. Documents may
+differ between students.
