@@ -41,15 +41,32 @@ Every student uses these exact names. Cluster addresses and login credentials ar
 ```
 
 ### Part 2
-- Student name: 
-- Collection name: 
-- Java class name: 
+- Student name: Otto Stenborg
+- Collection name: notes
+- Java class name: Note
 - Fields and types:
-  - : 
-  - : 
-  - : 
-- Required field: 
+  - : `title` : String(required)
+  - : `completed` : Boolean
+- Required field: `title`
 - Validation rule (JSON):
+```json
+{
+  "$jsonSchema": {
+    "required": [
+      "title"
+    ],
+    "properties": {
+      "title": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "text": {
+        "bsonType": "string"
+      }
+    }
+  }
+}
+```
 
 ### Part 3
 - Student name:
@@ -67,3 +84,5 @@ Every student creates all three collections in both `lab3_group_db`
 and `lab3_group_test`, with the same validation rule in each. 
 Validation Action: Error. Validation Level: Strict. Documents may
 differ between students.
+
+
