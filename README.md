@@ -69,15 +69,28 @@ Every student uses these exact names. Cluster addresses and login credentials ar
 ```
 
 ### Part 3
-- Student name:
-- Collection name:
-- Java class name:
+- Student name: Pial
+- Collection name: `animal`
+- Java class name: `Animal`
 - Fields and types:
-  - :
-  - :
-  - :
-- Required field:
+  - `name`: String (required)
+  - `species`: String
+  - `age`: Integer
+- Required field: `name`
 - Validation rule (JSON):
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["name"],
+    "properties": {
+      "name": { "bsonType": "string" },
+      "species": { "bsonType": "string" },
+      "age": { "bsonType": "int" }
+    }
+  }
+}
+```
 
 ## Database setup
 Every student creates all three collections in both `lab3_group_db` 
