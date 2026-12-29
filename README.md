@@ -62,6 +62,9 @@ Every student uses these exact names. Cluster addresses and login credentials ar
       },
       "text": {
         "bsonType": "string"
+      },
+      "completed": {
+        "bsonType": "bool"
       }
     }
   }
