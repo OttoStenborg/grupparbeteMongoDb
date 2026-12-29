@@ -33,6 +33,7 @@ public class NoteRepositoryTest {
 
         Note fromDatabaseNote = optionalNote.get();
         assertEquals(fromDatabaseNote.getId(),localNote.getId());
+        assertEquals(fromDatabaseNote.getTitle(),localNote.getTitle());
     }
 
     @DisplayName("Test if validation rules in Mongo stops title from being null or empty")
