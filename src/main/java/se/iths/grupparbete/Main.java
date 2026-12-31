@@ -7,7 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import se.iths.grupparbete.model.Animal;
 import se.iths.grupparbete.model.Note;
 import se.iths.grupparbete.repository.AnimalRepository;
+import se.iths.grupparbete.model.Recipe;
 import se.iths.grupparbete.repository.NoteRepository;
+import se.iths.grupparbete.repository.RecipeRepository;
 
 import java.util.List;
 
@@ -17,6 +19,11 @@ public class Main implements CommandLineRunner {
 	private AnimalRepository animalRepository;
 
 	public Main(NoteRepository noteRepository, AnimalRepository animalRepository) {
+	private final NoteRepository noteRepository;
+	private final RecipeRepository recipeRepository;
+
+	public Main(RecipeRepository recipeRepository, NoteRepository noteRepository) {
+		this.recipeRepository = recipeRepository;
 		this.noteRepository = noteRepository;
 		this.animalRepository = animalRepository;
 	}
@@ -50,5 +57,13 @@ public class Main implements CommandLineRunner {
 		for (Animal animal : allAnimals) {
 			IO.println(animal);
 		}
+		//recipe(Yaping)
+		recipeRepository.save(new Recipe("Pancakes", 20, 4));
+		recipeRepository.save(new Recipe("Egg Puddings", 10, 1));
+		IO.println("=== Recipes ===");
+		for (Recipe recipe : recipeRepository.findAll()) {
+			IO.println(recipe);
+		}
+
 	}
 }

@@ -101,4 +101,14 @@ and `lab3_group_test`, with the same validation rule in each.
 Validation Action: Error. Validation Level: Strict. Documents may
 differ between students.
 
+## Environment variables
+Set these in the run configurations in IntelliJ. Do not commit real values.
+
+| Variable | Used by | Value |
+|---|---|---|
+| `MONGODB_URI` | `Main` (running the app) | Your Atlas connection string for `lab3_group_db` |
+| `MONGODB_TEST_URI` | Tests | Your Atlas connection string for `lab3_group_test` |
+
+Tests set `app.run.enabled=false`, so the startup code in `Main` does not run during tests.
+
 
