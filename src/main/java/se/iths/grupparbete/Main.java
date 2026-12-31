@@ -17,15 +17,12 @@ import java.util.List;
 public class Main implements CommandLineRunner {
 	private NoteRepository noteRepository;
 	private AnimalRepository animalRepository;
+	private RecipeRepository recipeRepository;
 
-	public Main(NoteRepository noteRepository, AnimalRepository animalRepository) {
-	private final NoteRepository noteRepository;
-	private final RecipeRepository recipeRepository;
-
-	public Main(RecipeRepository recipeRepository, NoteRepository noteRepository) {
-		this.recipeRepository = recipeRepository;
+	public Main(NoteRepository noteRepository, AnimalRepository animalRepository, RecipeRepository recipeRepository) {
 		this.noteRepository = noteRepository;
 		this.animalRepository = animalRepository;
+		this.recipeRepository = recipeRepository;
 	}
 
 	@Value("${app.run.enabled:true}")
@@ -39,7 +36,7 @@ public class Main implements CommandLineRunner {
 		if (!runEnabled) {
 			return;
 		}
-
+		//notes otto
 		Note note1 = new Note("köpa mjölk",null);
 		Note note2 = new Note("hämta dottern",false);
 		noteRepository.save(note1);
@@ -48,7 +45,7 @@ public class Main implements CommandLineRunner {
 		for (Note note : allNotes) {
 			IO.println(note);
 		}
-
+		//animals Pial
 		Animal animal1 = new Animal("Luna", "Cat", 3);
 		Animal animal2 = new Animal("Max", "Dog", 5);
 		animalRepository.save(animal1);
