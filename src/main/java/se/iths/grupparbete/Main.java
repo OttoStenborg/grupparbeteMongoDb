@@ -15,9 +15,9 @@ import java.util.List;
 
 @SpringBootApplication
 public class Main implements CommandLineRunner {
-	private NoteRepository noteRepository;
-	private AnimalRepository animalRepository;
-	private RecipeRepository recipeRepository;
+	private final NoteRepository noteRepository;
+	private final AnimalRepository animalRepository;
+	private final RecipeRepository recipeRepository;
 
 	public Main(NoteRepository noteRepository, AnimalRepository animalRepository, RecipeRepository recipeRepository) {
 		this.noteRepository = noteRepository;
